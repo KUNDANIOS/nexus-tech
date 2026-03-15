@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS TECH — Built Around You | Premium Tech Accessories</title>
+<meta name="description" content="Premium mobile & laptop accessories for students, gamers and young professionals. Free shipping above ₹999. 2-Year Warranty. 45-Day Returns."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   NEXUS TECH — Design System
+   Primary  (#0A0A0B)  60% — Backgrounds, Nav, Hero, Footer
+   Secondary(#F5F5F7)  30% — Cards, Page BG, Sections
+   Accent   (#0071E3)  10% — CTAs, Buttons, Highlights
+═══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pri:#0A0A0B;
+  --pri-2:#111114;
+  --sec:#F5F5F7;
+  --sec-2:#EAEAED;
+  --accent:#0071E3;
+  --accent-dark:#0051A0;
+  --accent-soft:#EBF3FF;
+  --white:#FFFFFF;
+  --ash:#8E8E93;
+  --slate:#E0E0E6;
+  --green:#1A7A4A;
+  --green-soft:#E4F5EC;
+  --red-soft:#FDEAEA;
+  --red:#C02020;
+  --amber:#8A5E00;
+  --amber-soft:#FFF3CD;
+  --r-sm:6px;--r-md:12px;--r-lg:20px;--r-xl:28px;
+  --shadow:0 2px 24px rgba(0,0,0,0.07),0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg:0 8px 48px rgba(0,0,0,0.13),0 2px 10px rgba(0,0,0,0.06);
+  --tr:0.22s cubic-bezier(0.4,0,0.2,1);
+  --max:1260px;
+  --fh:'Syne',sans-serif;
+  --fb:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{font-family:var(--fb);background:var(--sec);color:var(--pri);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:var(--fb);border:none;outline:none;background:none}
+ul{list-style:none}
+
+/* ── SCROLL REVEALS ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+/* ══════════════════════════════
+   ANNOUNCEMENT BAR
+══════════════════════════════ */
+#ann{
+  background:var(--accent);color:#fff;
+  font-size:13px;font-weight:500;text-align:center;
+  padding:9px 16px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+}
+#ann-close{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.18);
+  display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;
+  cursor:pointer;border:none;transition:background var(--tr);
+}
+#ann-close:hover{background:rgba(255,255,255,0.3)}
+.ann-code{
+  background:rgba(255,255,255,0.2);border:1px dashed rgba(255,255,255,0.5);
+  padding:2px 10px;border-radius:4px;font-weight:700;letter-spacing:0.08em;font-size:12px;
+}
+
+/* ══════════════════════════════
+   HEADER / NAV
+══════════════════════════════ */
+#header{
+  background:rgba(10,10,11,0.97);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  position:sticky;top:0;z-index:200;
+  border-bottom:0.5px solid rgba(255,255,255,0.07);
+  transition:box-shadow var(--tr);
+}
+#header.scrolled{box-shadow:0 4px 32px rgba(0,0,0,0.35)}
+.nav-wrap{max-width:var(--max);margin:0 auto;padding:0 28px;display:flex;align-items:center;height:66px;gap:0}
+.nav-logo{font-family:var(--fh);font-size:1.25rem;font-weight:800;color:#fff;letter-spacing:-0.025em;margin-right:40px;white-space:nowrap;flex-shrink:0}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:2px;flex:1}
+.nav-a{color:rgba(255,255,255,0.65);font-size:14px;padding:7px 13px;border-radius:var(--r-sm);transition:color var(--tr),background var(--tr)}
+.nav-a:hover,.nav-a.active{color:#fff;background:rgba(255,255,255,0.07)}
+.nav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+.nav-icon-btn{
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.07);
+  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.6);
+  font-size:16px;transition:background var(--tr),color var(--tr);border:none;cursor:pointer;
+}
+.nav-icon-btn:hover{background:rgba(255,255,255,0.13);color:#fff}
+.nav-cart{position:relative}
+.cart-badge{
+  position:absolute;top:-4px;right:-4px;
+  width:16px;height:16px;border-radius:50%;background:var(--accent);
+  font-size:9px;font-weight:700;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.btn-header{
+  background:var(--accent);color:#fff;font-size:13px;font-weight:500;
+  padding:8px 20px;border-radius:var(--r-sm);
+  transition:background var(--tr),transform var(--tr);
+}
+.btn-header:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:6px;background:none;border:none;cursor:pointer}
+.hamburger span{width:22px;height:1.5px;background:#fff;border-radius:2px;transition:var(--tr);display:block}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+#mob-menu{
+  display:none;background:var(--pri-2);
+  border-top:0.5px solid rgba(255,255,255,0.07);padding:8px 0 16px;
+}
+#mob-menu.open{display:block}
+.mob-a{display:flex;align-items:center;justify-content:space-between;color:rgba(255,255,255,0.7);font-size:15px;padding:13px 28px;border-bottom:0.5px solid rgba(255,255,255,0.04);transition:color var(--tr),background var(--tr)}
+.mob-a:hover{color:#fff;background:rgba(255,255,255,0.04)}
+.mob-a:last-child{border-bottom:none}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:500;padding:13px 32px;border-radius:var(--r-sm);transition:background var(--tr),transform var(--tr),box-shadow var(--tr);cursor:pointer;font-family:var(--fb)}
+.btn-solid{background:var(--accent);color:#fff}
+.btn-solid:hover{background:var(--accent-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,113,227,0.38)}
+.btn-ghost{background:transparent;color:rgba(255,255,255,0.8);border:0.5px solid rgba(255,255,255,0.22)}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.5);color:#fff;background:rgba(255,255,255,0.05)}
+.btn-dark{background:var(--pri);color:#fff}
+.btn-dark:hover{background:#222;transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.btn-sm{font-size:13px;padding:9px 22px}
+
+/* ── SECTION COMMONS ── */
+.sec{padding:96px 28px}
+.sec-in{max-width:var(--max);margin:0 auto}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block}
+.sec-h{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.75rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;color:var(--pri);margin-bottom:14px}
+.sec-sub{font-size:1rem;color:var(--ash);font-weight:300;line-height:1.75;max-width:520px}
+.sec-head{margin-bottom:56px}
+.sec-head.ctr{text-align:center;display:flex;flex-direction:column;align-items:center}
+.sec-head.ctr .sec-sub{text-align:center}
+.divider{height:0.5px;background:var(--slate);margin:0 28px}
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+#hero{
+  background:var(--pri);position:relative;overflow:hidden;
+  padding:110px 28px 100px;min-height:90vh;display:flex;align-items:center;
+}
+.hero-noise{position:absolute;inset:0;opacity:.028;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;pointer-events:none}
+.hero-glow-a{position:absolute;top:-240px;right:-60px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.18) 0%,transparent 68%);pointer-events:none}
+.hero-glow-b{position:absolute;bottom:-120px;left:-180px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,113,227,.1) 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;opacity:.035;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.hero-in{max-width:var(--max);margin:0 auto;width:100%;position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:64px}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(0,113,227,.12);border:0.5px solid rgba(0,113,227,.3);
+  color:rgba(120,180,255,1);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  padding:6px 16px;border-radius:20px;margin-bottom:28px;
+}
+.hero-pill-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
+.hero-h1{font-family:var(--fh);font-size:clamp(3rem,5.5vw,5rem);font-weight:800;color:#fff;line-height:1.02;letter-spacing:-.045em;margin-bottom:22px}
+.hero-h1 em{color:var(--accent);font-style:normal}
+.hero-p{font-size:clamp(1rem,1.4vw,1.12rem);color:rgba(255,255,255,.5);font-weight:300;line-height:1.75;max-width:460px;margin-bottom:42px}
+.hero-btns{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:52px}
+.hero-stats{display:flex;gap:42px;padding-top:36px;border-top:0.5px solid rgba(255,255,255,.08);flex-wrap:wrap}
+.hs-n{font-family:var(--fh);font-size:1.7rem;font-weight:700;color:#fff}
+.hs-l{font-size:11px;color:rgba(255,255,255,.38);margin-top:3px;text-transform:uppercase;letter-spacing:.06em}
+/* Hero Visual */
+.hero-vis{position:relative}
+.hero-card{
+  background:rgba(255,255,255,.045);border:0.5px solid rgba(255,255,255,.1);
+  border-radius:var(--r-xl);padding-bottom:88%;position:relative;overflow:hidden;
+}
+.hero-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,113,227,.1) 0%,transparent 60%)}
+.hero-card-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hero-float{
+  position:absolute;background:#fff;border-radius:var(--r-md);
+  box-shadow:0 12px 40px rgba(0,0,0,.22);display:flex;align-items:center;gap:12px;padding:14px 18px;
+}
+.hero-float-a{bottom:22px;left:-22px;animation:floatA 3.2s ease-in-out infinite}
+.hero-float-b{top:20px;right:-14px;animation:floatA 3.2s ease-in-out infinite 1.6s}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hf-ico{width:38px;height:38px;border-radius:9px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.hf-label{font-size:12.5px;font-weight:500;color:var(--pri)}
+.hf-sub{font-size:11px;color:var(--ash);margin-top:1px}
+.hero-float-b{background:var(--pri);border:0.5px solid rgba(255,255,255,.1)}
+.hero-float-b .hf-label{color:#fff}
+.hero-float-b .hf-sub{color:rgba(255,255,255,.38)}
+.stars-y{color:#FFB800;font-size:13px;margin-top:3px}
+
+/* ══════════════════════════════
+   TRUST STRIP
+══════════════════════════════ */
+#trust{background:#fff;border-bottom:0.5px solid var(--slate)}
+.trust-grid{max-width:var(--max);margin:0 auto;padding:22px 28px;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust-item{display:flex;align-items:center;justify-content:center;gap:13px;padding:10px 16px;border-right:0.5px solid var(--slate)}
+.trust-item:last-child{border-right:none}
+.ti-ico{font-size:24px;flex-shrink:0}
+.ti-label{font-size:13.5px;font-weight:500;color:var(--pri)}
+.ti-sub{font-size:11.5px;color:var(--ash);margin-top:2px}
+
+/* ══════════════════════════════
+   COLLECTIONS
+══════════════════════════════ */
+#collections{background:var(--pri);padding:96px 28px}
+#collections .sec-h{color:#fff}
+#collections .sec-sub{color:rgba(255,255,255,.4)}
+#collections .sec-label{color:rgba(120,180,255,.9)}
+.col-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col-card{
+  border-radius:var(--r-lg);overflow:hidden;position:relative;height:430px;cursor:pointer;
+  transition:transform var(--tr),box-shadow var(--tr);
+}
+.col-card:hover{transform:scale(1.013);box-shadow:var(--shadow-lg)}
+.col-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.col-bg-mob{background:linear-gradient(135deg,#0c1520 0%,#142030 40%,#0a1220 100%)}
+.col-bg-lap{background:linear-gradient(135deg,#0f0f12 0%,#181622 50%,#100e1a 100%)}
+.col-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.08) 60%,transparent 100%)}
+.col-body{position:absolute;bottom:0;left:0;right:0;padding:30px 32px}
+.col-tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px;font-weight:500}
+.col-name{font-family:var(--fh);font-size:1.75rem;font-weight:800;color:#fff;margin-bottom:18px;letter-spacing:-.025em}
+.col-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);backdrop-filter:blur(12px);
+  color:#fff;font-size:13px;font-weight:500;
+  padding:10px 22px;border-radius:var(--r-sm);
+  border:0.5px solid rgba(255,255,255,.2);
+  transition:background var(--tr),border-color var(--tr),transform var(--tr);
+}
+.col-card:hover .col-btn{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4)}
+.col-count{
+  position:absolute;top:20px;right:20px;
+  background:rgba(0,0,0,.4);backdrop-filter:blur(8px);
+  color:rgba(255,255,255,.7);font-size:11px;font-weight:500;
+  padding:5px 12px;border-radius:20px;border:0.5px solid rgba(255,255,255,.1);
+}
+
+/* ══════════════════════════════
+   PRODUCTS GRID
+══════════════════════════════ */
+#products{background:var(--sec)}
+.filter-bar{display:flex;align-items:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+.filter-btn{
+  font-size:12.5px;font-weight:500;padding:7px 18px;border-radius:20px;
+  background:#fff;color:var(--ash);border:0.5px solid var(--slate);
+  transition:all var(--tr);cursor:pointer;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--pri);color:#fff;border-color:var(--pri)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:20px}
+.prod-card{
+  background:#fff;border-radius:var(--r-lg);overflow:hidden;
+  border:0.5px solid var(--slate);position:relative;
+  transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);
+}
+.prod-card:hover{transform:translateY(-7px);box-shadow:var(--shadow-lg);border-color:rgba(0,113,227,.15)}
+.prod-badge{
+  position:absolute;top:13px;left:13px;z-index:2;
+  font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;
+}
+.b-sale{background:var(--red-soft);color:var(--red)}
+.b-new{background:var(--accent-soft);color:var(--accent)}
+.b-best{background:var(--amber-soft);color:var(--amber)}
+.b-hot{background:var(--green-soft);color:var(--green)}
+.prod-img-wrap{
+  height:230px;background:var(--sec);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.prod-img-inner{width:55%;max-width:185px;transition:transform var(--tr)}
+.prod-card:hover .prod-img-inner{transform:scale(1.07)}
+.prod-wishlist{
+  position:absolute;top:13px;right:13px;z-index:2;
+  width:32px;height:32px;border-radius:50%;background:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:15px;
+  box-shadow:0 2px 10px rgba(0,0,0,.1);cursor:pointer;
+  opacity:0;transition:opacity var(--tr),transform var(--tr);
+}
+.prod-card:hover .prod-wishlist{opacity:1}
+.prod-wishlist:hover{transform:scale(1.15)}
+.prod-body{padding:18px 20px}
+.prod-cat{font-size:10.5px;color:var(--ash);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.prod-name{font-family:var(--fh);font-size:.97rem;font-weight:700;color:var(--pri);margin-bottom:7px;line-height:1.3}
+.prod-desc{font-size:12px;color:var(--ash);line-height:1.55;margin-bottom:14px}
+.prod-stars{display:flex;align-items:center;gap:6px;margin-bottom:15px}
+.sy{color:#FFB800;font-size:13px;letter-spacing:-1px}
+.sc{font-size:11px;color:var(--ash)}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.prod-prices{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.pp-main{font-family:var(--fh);font-size:1.12rem;font-weight:700;color:var(--pri)}
+.pp-was{font-size:12px;color:var(--ash);text-decoration:line-through}
+.pp-save{font-size:10.5px;color:var(--green);font-weight:600;background:var(--green-soft);padding:2px 8px;border-radius:10px}
+.btn-atc{
+  width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;
+  transition:background var(--tr),transform var(--tr),box-shadow var(--tr);
+}
+.prod-card:hover .btn-atc{background:var(--accent)}
+.btn-atc:hover{transform:scale(1.12);box-shadow:0 4px 16px rgba(0,113,227,.3)}
+/* Variant dots */
+.prod-variants{display:flex;gap:6px;margin-bottom:12px}
+.var-dot{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--slate);cursor:pointer;transition:border-color var(--tr)}
+.var-dot:hover,.var-dot.active{border-color:var(--pri)}
+
+/* ══════════════════════════════
+   PRODUCT HIGHLIGHT
+══════════════════════════════ */
+#highlight{background:#fff}
+.hl-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.hl-vis{
+  background:linear-gradient(135deg,#f0f4fe 0%,#e6eeff 100%);
+  border-radius:var(--r-xl);height:520px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.hl-vis-inner{width:65%;position:relative;z-index:1}
+.hl-pip{
+  position:absolute;right:-18px;top:40px;
+  background:#fff;border-radius:var(--r-md);padding:14px 18px;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:10px;
+}
+.hl-pip-ico{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.hl-pip-t{font-size:12.5px;font-weight:500;color:var(--pri)}
+.hl-pip-s{font-size:11px;color:var(--ash);margin-top:1px}
+.hl-feats{display:flex;flex-direction:column;gap:22px;margin:32px 0 36px}
+.hl-feat{display:flex;gap:16px;align-items:flex-start}
+.hl-feat-ico{width:44px;height:44px;border-radius:11px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hl-feat-t{font-size:14px;font-weight:500;color:var(--pri);margin-bottom:3px}
+.hl-feat-d{font-size:13px;color:var(--ash);line-height:1.55}
+.hl-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hl-more{font-size:14px;color:var(--accent);display:flex;align-items:center;gap:5px}
+
+/* ══════════════════════════════
+   USP SECTION (Dark)
+══════════════════════════════ */
+#usp{background:var(--pri);padding:96px 28px}
+#usp .sec-h{color:#fff}
+#usp .sec-label{color:rgba(120,180,255,.9)}
+#usp .sec-sub{color:rgba(255,255,255,.38)}
+.usp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.05);border-radius:var(--r-lg);overflow:hidden;margin-top:56px}
+.usp-card{background:var(--pri);padding:48px 38px;transition:background var(--tr)}
+.usp-card:hover{background:var(--pri-2)}
+.usp-ico{font-size:38px;margin-bottom:22px;display:block}
+.usp-t{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:11px}
+.usp-d{font-size:13.5px;color:rgba(255,255,255,.38);line-height:1.7}
+.usp-tag{display:inline-block;margin-top:18px;font-size:11px;font-weight:600;color:rgba(120,180,255,.85);background:rgba(0,113,227,.12);padding:4px 14px;border-radius:20px;letter-spacing:.05em}
+
+/* ══════════════════════════════
+   BUNDLES SECTION
+══════════════════════════════ */
+#bundles{background:var(--sec)}
+.bundle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:22px}
+.bundle-card{
+  background:#fff;border-radius:var(--r-lg);padding:28px;border:0.5px solid var(--slate);
+  transition:transform var(--tr),box-shadow var(--tr),border-color var(--tr);position:relative;overflow:hidden;
+}
+.bundle-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:rgba(0,113,227,.18)}
+.bundle-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);opacity:0;transition:opacity var(--tr)}
+.bundle-card:hover::before{opacity:1}
+.bundle-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:20px;background:var(--accent-soft);color:var(--accent);margin-bottom:14px}
+.bundle-name{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:var(--pri);margin-bottom:8px}
+.bundle-items{display:flex;align-items:center;gap:8px;margin:16px 0;flex-wrap:wrap}
+.bundle-item{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ash);background:var(--sec);padding:5px 12px;border-radius:20px}
+.bundle-plus{color:var(--accent);font-weight:700;font-size:16px}
+.bundle-foot{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding-top:18px;border-top:0.5px solid var(--slate)}
+.bundle-save{font-size:12px;color:var(--green);font-weight:600;background:var(--green-soft);padding:4px 12px;border-radius:20px}
+.bundle-price{display:flex;align-items:baseline;gap:8px}
+.bp-main{font-family:var(--fh);font-size:1.25rem;font-weight:700;color:var(--pri)}
+.bp-was{font-size:13px;color:var(--ash);text-decoration:line-through}
+
+/* ══════════════════════════════
+   TESTIMONIALS
+══════════════════════════════ */
+#reviews{background:var(--sec-2)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev-card{
+  background:#fff;border-radius:var(--r-lg);padding:28px;border:0.5px solid var(--slate);
+  transition:transform var(--tr),box-shadow var(--tr);
+}
+.rev-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.rev-stars{color:#FFB800;font-size:17px;margin-bottom:16px;letter-spacing:-1px}
+.rev-text{font-size:14px;color:var(--pri);line-height:1.75;font-weight:300;font-style:italic;margin-bottom:22px}
+.rev-author{display:flex;align-items:center;gap:12px}
+.rev-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.rev-name{font-size:13.5px;font-weight:500;color:var(--pri)}
+.rev-info{font-size:11.5px;color:var(--ash);margin-top:2px}
+.rev-prod{display:inline-flex;align-items:center;gap:5px;background:var(--sec);border-radius:20px;padding:4px 11px;font-size:11px;color:var(--ash);margin-top:14px}
+/* Review summary bar */
+.rev-summary{
+  background:#fff;border-radius:var(--r-lg);padding:28px 32px;
+  border:0.5px solid var(--slate);margin-bottom:32px;
+  display:flex;align-items:center;gap:40px;flex-wrap:wrap;
+}
+.rev-big{text-align:center;flex-shrink:0}
+.rev-big-n{font-family:var(--fh);font-size:3rem;font-weight:800;color:var(--pri);line-height:1}
+.rev-big-s{color:#FFB800;font-size:18px;margin:6px 0 4px;letter-spacing:-1px}
+.rev-big-l{font-size:12px;color:var(--ash)}
+.rev-bars{flex:1;display:flex;flex-direction:column;gap:8px;min-width:200px}
+.rev-bar-row{display:flex;align-items:center;gap:10px;font-size:12px}
+.rev-bar-label{width:12px;color:var(--ash);flex-shrink:0;text-align:right}
+.rev-bar-track{flex:1;height:6px;background:var(--sec-2);border-radius:3px;overflow:hidden}
+.rev-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#FFB800,#FF8C00)}
+.rev-bar-pct{width:28px;font-size:11px;color:var(--ash);text-align:right}
+
+/* ══════════════════════════════
+   BRAND STORY / ABOUT
+══════════════════════════════ */
+#about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-vis{position:relative}
+.about-main-card{
+  background:var(--pri);border-radius:var(--r-xl);height:480px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.about-main-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 70%,rgba(0,113,227,.25) 0%,transparent 60%)}
+.about-float-card{
+  position:absolute;bottom:-20px;right:-24px;
+  background:#fff;border-radius:var(--r-md);padding:18px 22px;box-shadow:var(--shadow-lg);min-width:200px;
+}
+.afc-title{font-family:var(--fh);font-size:.95rem;font-weight:700;color:var(--pri);margin-bottom:12px}
+.afc-stat{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.afc-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.afc-text{font-size:12.5px;color:var(--ash)}
+.about-steps{display:flex;flex-direction:column;gap:22px;margin:32px 0}
+.ab-step{display:flex;gap:16px;align-items:flex-start}
+.ab-step-num{
+  width:36px;height:36px;border-radius:50%;background:var(--accent-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--fh);font-size:13px;font-weight:700;color:var(--accent);flex-shrink:0;
+}
+.ab-step-t{font-size:14px;font-weight:500;color:var(--pri);margin-bottom:3px}
+.ab-step-d{font-size:13px;color:var(--ash);line-height:1.55}
+
+/* ══════════════════════════════
+   NEWSLETTER
+══════════════════════════════ */
+#newsletter{
+  background:var(--accent);padding:80px 28px;position:relative;overflow:hidden;
+}
+#newsletter::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 50%,rgba(255,255,255,.07) 0%,transparent 65%);pointer-events:none}
+.nl-inner{max-width:700px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.nl-h{font-family:var(--fh);font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:12px}
+.nl-sub{font-size:1rem;color:rgba(255,255,255,.7);font-weight:300;line-height:1.7;margin-bottom:36px}
+.nl-form{display:flex;gap:10px;max-width:490px;margin:0 auto}
+.nl-input{
+  flex:1;background:rgba(255,255,255,.14);border:0.5px solid rgba(255,255,255,.3);
+  color:#fff;font-size:14px;padding:14px 20px;border-radius:var(--r-sm);
+  outline:none;font-family:var(--fb);transition:background var(--tr),border-color var(--tr);
+}
+.nl-input::placeholder{color:rgba(255,255,255,.5)}
+.nl-input:focus{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.7)}
+.btn-nl{
+  background:#fff;color:var(--accent);font-size:14px;font-weight:600;
+  padding:14px 28px;border-radius:var(--r-sm);white-space:nowrap;
+  transition:transform var(--tr),box-shadow var(--tr);font-family:var(--fb);cursor:pointer;
+}
+.btn-nl:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.16)}
+.nl-note{font-size:11.5px;color:rgba(255,255,255,.45);margin-top:14px}
+.nl-perks{display:flex;justify-content:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.nl-perk{display:flex;align-items:center;gap:7px;font-size:13px;color:rgba(255,255,255,.7)}
+
+/* ══════════════════════════════
+   FAQ
+══════════════════════════════ */
+#faq{background:var(--sec)}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:900px;margin:0 auto}
+.faq-item{
+  background:#fff;border-radius:var(--r-md);border:0.5px solid var(--slate);overflow:hidden;
+}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 22px;cursor:pointer;font-size:14px;font-weight:500;color:var(--pri);
+  transition:background var(--tr);
+}
+.faq-q:hover{background:var(--sec)}
+.faq-arrow{font-size:13px;color:var(--ash);flex-shrink:0;transition:transform var(--tr)}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{
+  font-size:13.5px;color:var(--ash);line-height:1.7;
+  padding:0 22px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;
+}
+.faq-item.open .faq-a{padding:4px 22px 18px;max-height:300px}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+#footer{background:#060608;padding:72px 28px 32px}
+.foot-in{max-width:var(--max);margin:0 auto}
+.foot-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:44px;padding-bottom:52px;border-bottom:0.5px solid rgba(255,255,255,.05)}
+.foot-logo{font-family:var(--fh);font-size:1.35rem;font-weight:800;color:#fff;letter-spacing:-.025em;margin-bottom:12px}
+.foot-logo span{color:var(--accent)}
+.foot-tagline{font-size:13px;color:rgba(255,255,255,.28);line-height:1.7;max-width:280px;font-weight:300}
+.foot-socials{display:flex;gap:10px;margin-top:22px}
+.foot-soc{
+  width:37px;height:37px;border-radius:50%;background:rgba(255,255,255,.06);
+  display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.45);
+  transition:background var(--tr),color var(--tr);
+}
+.foot-soc:hover{background:rgba(255,255,255,.13);color:#fff}
+.foot-col-title{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.foot-links{display:flex;flex-direction:column;gap:11px}
+.foot-link{font-size:13px;color:rgba(255,255,255,.42);transition:color var(--tr)}
+.foot-link:hover{color:rgba(255,255,255,.85)}
+.foot-bottom{padding-top:26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot-copy{font-size:12px;color:rgba(255,255,255,.2)}
+.foot-pay{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pay-tag{background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.08);border-radius:4px;padding:4px 10px;font-size:11px;font-weight:500;color:rgba(255,255,255,.3)}
+
+/* ══════════════════════════════
+   STICKY ATC
+══════════════════════════════ */
+#satc{
+  position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:rgba(10,10,11,.97);backdrop-filter:blur(24px);
+  border-top:0.5px solid rgba(255,255,255,.07);
+  padding:14px 28px;transform:translateY(102%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+#satc.show{transform:translateY(0)}
+.satc-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.satc-prod{display:flex;align-items:center;gap:13px}
+.satc-thumb{width:46px;height:46px;background:rgba(255,255,255,.07);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:26px}
+.satc-name{font-size:14px;font-weight:500;color:#fff}
+.satc-stock{font-size:11px;color:rgba(255,255,255,.35);margin-top:2px}
+.satc-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.satc-prices{display:flex;align-items:baseline;gap:8px}
+.satc-was{font-size:13px;color:rgba(255,255,255,.3);text-decoration:line-through}
+.satc-price{font-family:var(--fh);font-size:1.15rem;font-weight:700;color:#fff}
+
+/* ══════════════════════════════
+   EMAIL POPUP
+══════════════════════════════ */
+#popup-ov{
+  position:fixed;inset:0;background:rgba(0,0,0,.58);backdrop-filter:blur(5px);
+  z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;
+  opacity:0;pointer-events:none;transition:opacity .3s;
+}
+#popup-ov.show{opacity:1;pointer-events:all}
+.popup-box{
+  background:#fff;border-radius:var(--r-xl);max-width:500px;width:100%;overflow:hidden;
+  transform:translateY(24px) scale(.97);transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+#popup-ov.show .popup-box{transform:none}
+.popup-top{
+  background:var(--pri);height:190px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.popup-top::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 110%,rgba(0,113,227,.3) 0%,transparent 60%)}
+.popup-ico{font-size:52px;position:relative;z-index:1}
+.popup-close-btn{
+  position:absolute;top:14px;right:14px;
+  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);
+  font-size:15px;cursor:pointer;border:none;transition:background var(--tr);
+}
+.popup-close-btn:hover{background:rgba(255,255,255,.22)}
+.popup-body{padding:28px 32px 32px}
+.popup-h{font-family:var(--fh);font-size:1.5rem;font-weight:800;color:var(--pri);margin-bottom:8px;letter-spacing:-.02em}
+.popup-sub{font-size:14px;color:var(--ash);line-height:1.65;margin-bottom:24px}
+.popup-form{display:flex;gap:9px;margin-bottom:13px}
+.popup-inp{
+  flex:1;border:0.5px solid var(--slate);background:var(--sec);
+  color:var(--pri);font-size:14px;padding:12px 16px;border-radius:var(--r-sm);
+  outline:none;font-family:var(--fb);transition:border-color var(--tr);
+}
+.popup-inp:focus{border-color:var(--accent)}
+.popup-note{font-size:11.5px;color:var(--ash);text-align:center}
+
+/* ══════════════════════════════
+   TOAST NOTIFICATION
+══════════════════════════════ */
+#toast{
+  position:fixed;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--pri);color:#fff;font-size:13.5px;font-weight:500;
+  padding:12px 22px;border-radius:var(--r-md);box-shadow:var(--shadow-lg);
+  z-index:300;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;
+  display:flex;align-items:center;gap:9px;white-space:nowrap;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:1060px){
+  .hl-grid,.about-grid{grid-template-columns:1fr;gap:44px}
+  .hl-vis{height:380px}.about-main-card{height:340px}
+  .hl-pip{right:16px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:32px}
+}
+@media(max-width:860px){
+  .hero-in{grid-template-columns:1fr;text-align:center;gap:40px}
+  .hero-vis{display:none}
+  .hero-p,.hero-btns,.hero-stats{max-width:100%}
+  .hero-btns{justify-content:center}
+  .hero-stats{justify-content:center}
+  .col-grid{grid-template-columns:1fr;gap:14px}.col-card{height:320px}
+  .usp-grid{grid-template-columns:1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .faq-grid{grid-template-columns:1fr}
+  .trust-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(2){border-right:none}
+  .trust-item:nth-child(3),.trust-item:nth-child(4){border-top:0.5px solid var(--slate)}
+  .rev-summary{flex-direction:column;align-items:flex-start;gap:20px}
+}
+@media(max-width:640px){
+  .sec{padding:64px 16px}
+  #hero{padding:64px 16px 80px;min-height:auto}
+  .nav-wrap{padding:0 16px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .btn-header{display:none}
+  .trust-grid{grid-template-columns:1fr;padding:12px 16px}
+  .trust-item{border-right:none;border-bottom:0.5px solid var(--slate);justify-content:flex-start}
+  .trust-item:last-child{border-bottom:none}
+  .nl-form{flex-direction:column}
+  .foot-top{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;text-align:center}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .bundle-grid{grid-template-columns:1fr}
+  .satc-in{flex-direction:column;align-items:stretch;gap:10px}
+  .satc-right{justify-content:space-between}
+  .about-float-card{right:-8px;bottom:-12px}
+  .hero-stats{gap:24px}
+  .divider{margin:0 16px}
+}
+@media(max-width:420px){
+  .prod-grid{grid-template-columns:1fr}
+  .hero-h1{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ TOAST ══ -->
+<div id="toast">✓ Added to cart!</div>
+
+<!-- ══ EMAIL POPUP ══ -->
+<div id="popup-ov" role="dialog" aria-modal="true" aria-label="Newsletter signup">
+  <div class="popup-box">
+    <div class="popup-top">
+      <button class="popup-close-btn" onclick="closePopup()" aria-label="Close">✕</button>
+      <div class="popup-ico">⚡</div>
+    </div>
+    <div class="popup-body">
+      <div class="popup-h">Get ₹150 Off Your First Order</div>
+      <div class="popup-sub">Join 12,000+ tech enthusiasts. Get exclusive early access to new drops, honest reviews, and subscriber-only deals.</div>
+      <div class="popup-form">
+        <input class="popup-inp" id="popup-email" type="email" placeholder="your@email.com" autocomplete="email"/>
+        <button class="btn btn-solid btn-sm" onclick="submitPopup()">Claim Offer</button>
+      </div>
+      <div class="popup-note">🔒 No spam. Unsubscribe anytime.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ANNOUNCEMENT BAR ══ -->
+<div id="ann" role="banner">
+  <span>🚀 Free Shipping above ₹999 &nbsp;·&nbsp; Use code <span class="ann-code">NEXUS10</span> for 10% off &nbsp;·&nbsp; <a href="#products" style="color:#fff;text-decoration:underline;text-underline-offset:2px">Shop Now →</a></span>
+  <button id="ann-close" onclick="document.getElementById('ann').style.display='none'" aria-label="Close announcement">✕</button>
+</div>
+
+<!-- ══ HEADER ══ -->
+<header id="header">
+  <nav class="nav-wrap" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">NEXUS <span>TECH</span></a>
+    <div class="nav-links">
+      <a href="#hero"         class="nav-a active">Home</a>
+      <a href="#products"     class="nav-a">Shop All</a>
+      <a href="#collections"  class="nav-a">Collections</a>
+      <a href="#bundles"      class="nav-a">Bundles</a>
+      <a href="#about"        class="nav-a">About</a>
+      <a href="#faq"          class="nav-a">FAQ</a>
+      <a href="#newsletter"   class="nav-a">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon-btn" aria-label="Search" onclick="alert('Search: Coming soon in Shopify via Search & Discovery app')">🔍</button>
+      <button class="nav-icon-btn nav-cart" aria-label="Cart" id="cart-btn">
+        🛒<span class="cart-badge" id="cart-count">0</span>
+      </button>
+      <button class="btn-header" onclick="window.location='#products'">Shop Now</button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" onclick="toggleMob()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div id="mob-menu" aria-label="Mobile navigation">
+    <a href="#hero"        class="mob-a" onclick="toggleMob()">Home <span>›</span></a>
+    <a href="#products"    class="mob-a" onclick="toggleMob()">Shop All <span>›</span></a>
+    <a href="#collections" class="mob-a" onclick="toggleMob()">Collections <span>›</span></a>
+    <a href="#bundles"     class="mob-a" onclick="toggleMob()">Bundles <span>›</span></a>
+    <a href="#about"       class="mob-a" onclick="toggleMob()">About Us <span>›</span></a>
+    <a href="#faq"         class="mob-a" onclick="toggleMob()">FAQ <span>›</span></a>
+    <a href="#newsletter"  class="mob-a" onclick="toggleMob()" style="color:rgba(120,180,255,.9)">Contact &amp; Track Order <span>›</span></a>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section id="hero" aria-label="Hero banner">
+  <div class="hero-noise"></div>
+  <div class="hero-glow-a"></div>
+  <div class="hero-glow-b"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-in">
+    <!-- Text -->
+    <div>
+      <div class="hero-pill reveal"><span class="hero-pill-dot"></span>New Collection — 2025</div>
+      <h1 class="hero-h1 reveal d1">Built<br><em>Around</em><br>You.</h1>
+      <p class="hero-p reveal d2">Premium tech accessories for the generation that doesn't separate life from technology. Minimal. Modern. Made to last.</p>
+      <div class="hero-btns reveal d3">
+        <a href="#products" class="btn btn-solid">Shop Now →</a>
+        <a href="#collections" class="btn btn-ghost">Explore Collections</a>
+      </div>
+      <div class="hero-stats reveal d4">
+        <div><div class="hs-n">12K+</div><div class="hs-l">Customers</div></div>
+        <div><div class="hs-n">4.9★</div><div class="hs-l">Avg Rating</div></div>
+        <div><div class="hs-n">45-Day</div><div class="hs-l">Free Returns</div></div>
+        <div><div class="hs-n">2-Year</div><div class="hs-l">Warranty</div></div>
+      </div>
+    </div>
+    <!-- Visual -->
+    <div class="hero-vis reveal d3">
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <svg viewBox="0 0 300 360" fill="none" style="width:72%;max-width:280px">
+            <!-- Wireless charging pad -->
+            <rect x="50" y="230" width="200" height="70" rx="18" fill="rgba(255,255,255,.055)" stroke="rgba(255,255,255,.12)" stroke-width="1.2"/>
+            <rect x="64" y="244" width="172" height="42" rx="12" fill="rgba(0,113,227,.12)" stroke="rgba(0,113,227,.25)" stroke-width=".6"/>
+            <circle cx="150" cy="265" r="16" fill="none" stroke="rgba(0,113,227,.45)" stroke-width="1.5"/>
+            <circle cx="150" cy="265" r="10" fill="none" stroke="rgba(0,113,227,.28)" stroke-width="1"/>
+            <circle cx="150" cy="265" r="4.5" fill="rgba(0,113,227,.7)"/>
+            <circle cx="150" cy="298" r="3.5" fill="rgba(0,220,100,.85)"/>
+            <circle cx="150" cy="298" r="7" fill="rgba(0,220,100,.15)"/>
+            <!-- Phone on pad -->
+            <rect x="112" y="100" width="76" height="148" rx="14" fill="rgba(255,255,255,.075)" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <rect x="119" y="109" width="62" height="122" rx="9" fill="rgba(255,255,255,.04)"/>
+            <rect x="122" y="113" width="56" height="112" rx="7" fill="rgba(0,113,227,.1)"/>
+            <!-- Charging bolt -->
+            <text x="135" y="178" fill="rgba(80,180,255,.95)" font-size="28" font-family="sans-serif">⚡</text>
+            <!-- Phone notch -->
+            <rect x="138" y="104" width="24" height="5" rx="2.5" fill="rgba(255,255,255,.12)"/>
+            <!-- Camera module -->
+            <rect x="122" y="118" width="32" height="32" rx="8" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.1)" stroke-width=".5"/>
+            <circle cx="131" cy="127" r="5.5" fill="rgba(255,255,255,.1)"/>
+            <circle cx="144" cy="127" r="5.5" fill="rgba(255,255,255,.08)"/>
+            <circle cx="131" cy="140" r="5.5" fill="rgba(255,255,255,.08)"/>
+            <!-- Wireless rings -->
+            <ellipse cx="150" cy="240" rx="34" ry="9" fill="none" stroke="rgba(0,113,227,.18)" stroke-width="1" stroke-dasharray="4 4"/>
+            <ellipse cx="150" cy="232" rx="24" ry="6" fill="none" stroke="rgba(0,113,227,.12)" stroke-width="1" stroke-dasharray="3 3"/>
+            <!-- Ports -->
+            <rect x="70" y="258" width="12" height="7" rx="1.5" fill="rgba(255,255,255,.12)"/>
+            <rect x="90" y="258" width="12" height="7" rx="1.5" fill="rgba(255,255,255,.09)"/>
+            <rect x="218" y="258" width="12" height="7" rx="1.5" fill="rgba(0,113,227,.55)"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-float hero-float-a">
+        <div class="hf-ico">⚡</div>
+        <div><div class="hf-label">15W Fast Charge</div><div class="hf-sub">MagSafe Compatible</div></div>
+      </div>
+      <div class="hero-float hero-float-b">
+        <div><div class="hf-sub">Customer Rating</div><div class="hf-label">4.9 / 5.0</div><div class="stars-y">★★★★★</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST STRIP ══ -->
+<div id="trust" role="region" aria-label="Trust signals">
+  <div class="trust-grid">
+    <div class="trust-item reveal"><span class="ti-ico">🚚</span><div><div class="ti-label">Free Shipping</div><div class="ti-sub">On orders above ₹999</div></div></div>
+    <div class="trust-item reveal d1"><span class="ti-ico">↩️</span><div><div class="ti-label">45-Day Returns</div><div class="ti-sub">No questions asked</div></div></div>
+    <div class="trust-item reveal d2"><span class="ti-ico">🛡️</span><div><div class="ti-label">2-Year Warranty</div><div class="ti-sub">On all products</div></div></div>
+    <div class="trust-item reveal d3"><span class="ti-ico">💬</span><div><div class="ti-label">24/7 Support</div><div class="ti-sub">Real humans, fast replies</div></div></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ COLLECTIONS ══ -->
+<section id="collections" class="sec" aria-label="Shop collections">
+  <div class="sec-in">
+    <div class="sec-head reveal">
+      <span class="sec-label">Collections</span>
+      <h2 class="sec-h" style="color:#fff">Everything Your Setup Needs</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.38)">Two focused categories. Hundreds of solutions. Zero clutter.</p>
+    </div>
+    <div class="col-grid">
+      <div class="col-card reveal">
+        <div class="col-bg col-bg-mob">
+          <svg viewBox="0 0 200 320" fill="none" style="width:50%;opacity:.9">
+            <rect x="40" y="20" width="120" height="210" rx="20" fill="rgba(255,255,255,.055)" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+            <rect x="49" y="31" width="102" height="172" rx="14" fill="rgba(0,113,227,.1)"/>
+            <rect x="54" y="36" width="92" height="160" rx="11" fill="rgba(255,255,255,.03)"/>
+            <rect x="78" y="14" width="44" height="6" rx="3" fill="rgba(255,255,255,.14)"/>
+            <circle cx="100" cy="243" r="11" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+            <text x="80" y="128" fill="rgba(0,180,255,.75)" font-size="40" font-family="sans-serif">📱</text>
+            <rect x="40" y="14" width="120" height="222" rx="22" fill="none" stroke="rgba(0,113,227,.2)" stroke-width="1.5" stroke-dasharray="5 5"/>
+          </svg>
+        </div>
+        <div class="col-overlay"></div>
+        <span class="col-count">14 Products</span>
+        <div class="col-body">
+          <div class="col-tag">Collection</div>
+          <div class="col-name">Mobile Accessories</div>
+          <a href="#products" class="col-btn">Shop Mobile →</a>
+        </div>
+      </div>
+      <div class="col-card reveal d1">
+        <div class="col-bg col-bg-lap">
+          <svg viewBox="0 0 320 220" fill="none" style="width:68%;opacity:.9">
+            <rect x="30" y="20" width="260" height="160" rx="12" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+            <rect x="40" y="30" width="240" height="140" rx="8" fill="rgba(0,113,227,.07)"/>
+            <rect x="46" y="36" width="228" height="128" rx="5" fill="rgba(255,255,255,.02)"/>
+            <rect x="55" y="46" width="90" height="9" rx="4" fill="rgba(255,255,255,.15)"/>
+            <rect x="55" y="62" width="140" height="7" rx="3" fill="rgba(255,255,255,.06)"/>
+            <rect x="55" y="75" width="115" height="7" rx="3" fill="rgba(255,255,255,.06)"/>
+            <rect x="195" y="50" width="70" height="58" rx="8" fill="rgba(0,113,227,.14)" stroke="rgba(0,113,227,.3)" stroke-width=".6"/>
+            <text x="205" y="86" fill="rgba(80,160,255,.8)" font-size="30">💻</text>
+            <rect x="5" y="182" width="310" height="14" rx="7" fill="rgba(255,255,255,.055)" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+            <rect x="120" y="182" width="80" height="6" rx="3" fill="rgba(0,113,227,.4)"/>
+          </svg>
+        </div>
+        <div class="col-overlay"></div>
+        <span class="col-count">11 Products</span>
+        <div class="col-body">
+          <div class="col-tag">Collection</div>
+          <div class="col-name">Laptop Accessories</div>
+          <a href="#products" class="col-btn">Shop Laptop →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRODUCTS ══ -->
+<section id="products" class="sec" aria-label="Products">
+  <div class="sec-in">
+    <div class="sec-head ctr reveal">
+      <span class="sec-label">Bestsellers</span>
+      <h2 class="sec-h">Our Top Products</h2>
+      <p class="sec-sub">Obsessively tested. Honestly priced. Built to outlast the trend cycle.</p>
+    </div>
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" onclick="filterProds(this,'all')">All Products</button>
+      <button class="filter-btn" onclick="filterProds(this,'mobile')">Mobile</button>
+      <button class="filter-btn" onclick="filterProds(this,'laptop')">Laptop</button>
+      <button class="filter-btn" onclick="filterProds(this,'charging')">Charging</button>
+    </div>
+    <div class="prod-grid" id="prod-grid">
+
+      <!-- P1 -->
+      <article class="prod-card reveal" data-cat="mobile charging">
+        <span class="prod-badge b-best">Bestseller</span>
+        <button class="prod-wishlist" aria-label="Wishlist">♡</button>
+        <div class="prod-img-wrap">
+          <div class="prod-img-inner">
+            <svg viewBox="0 0 160 180" fill="none">
+              <rect x="28" y="108" width="104" height="50" rx="13" fill="#E5E9F4" stroke="#CDD3E4" stroke-width="1"/>
+              <rect x="38" y="118" width="84" height="30" rx="8" fill="#D4DAF0"/>
+              <circle cx="80" cy="133" r="10" fill="#9AAAD8" stroke="#8898C8" stroke-width=".5"/>
+              <circle cx="80" cy="133" r="5" fill="#5A72C0"/>
+              <rect x="50" y="42" width="60" height="96" rx="12" fill="#F2F3F8" stroke="#DDE0EE" stroke-width="1"/>
+              <rect x="56" y="50" width="48" height="76" rx="8" fill="#E8EDF8"/>
+              <rect x="59" y="53" width="42" height="68" rx="5" fill="rgba(0,113,227,.09)"/>
+              <text x="65" y="93" fill="#3A8AE0" font-size="22">⚡</text>
+              <circle cx="80" cy="150" r="3" fill="rgba(0,210,80,.9)"/>
+              <circle cx="80" cy="150" r="6" fill="rgba(0,210,80,.18)"/>
+              <rect x="62" y="34" width="36" height="5" rx="2.5" fill="#DADDE8"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Mobile · Wireless Charging</div>
+          <div class="prod-name">MagSnap 3-in-1 Wireless Charging Pad</div>
+          <div class="prod-desc">Charges iPhone, AirPods & Apple Watch simultaneously. 15W Qi2 fast charge.</div>
+          <div class="prod-variants">
+            <div class="var-dot active" style="background:#0A0A0B" title="Obsidian Black"></div>
+            <div class="var-dot" style="background:#F5F5F7;border-color:#aaa" title="Pearl White"></div>
+          </div>
+          <div class="prod-stars"><span class="sy">★★★★★</span><span class="sc">4.9 (218 reviews)</span></div>
+          <div class="prod-foot">
+            <div class="prod-prices"><span class="pp-main">₹1,299</span><span class="pp-was">₹1,999</span><span class="pp-save">35% off</span></div>
+            <button class="btn-atc" data-name="MagSnap Charging Pad" data-price="₹1,299" aria-label="Add to cart">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P2 -->
+      <article class="prod-card reveal d1" data-cat="mobile">
+        <span class="prod-badge b-new">New</span>
+        <button class="prod-wishlist" aria-label="Wishlist">♡</button>
+        <div class="prod-img-wrap">
+          <div class="prod-img-inner">
+            <svg viewBox="0 0 160 200" fill="none">
+              <rect x="36" y="22" width="88" height="156" rx="20" fill="#F5F5F8" stroke="#E0E0E8" stroke-width="1"/>
+              <rect x="42" y="30" width="76" height="132" rx="16" fill="#EAEAF2" stroke="#D5D5DE" stroke-width=".5"/>
+              <rect x="46" y="34" width="68" height="122" rx="13" fill="rgba(0,113,227,.045)"/>
+              <rect x="62" y="15" width="36" height="6" rx="3" fill="#D5D5DC"/>
+              <circle cx="80" cy="162" r="6" fill="rgba(200,200,220,.5)"/>
+              <!-- MagSafe ring -->
+              <circle cx="80" cy="108" r="26" fill="none" stroke="#C0C8DA" stroke-width="1.5" stroke-dasharray="3.5 3.5"/>
+              <circle cx="80" cy="108" r="17" fill="none" stroke="#CCD2E2" stroke-width="1"/>
+              <circle cx="80" cy="108" r="7" fill="rgba(0,113,227,.14)"/>
+              <!-- Triple camera -->
+              <rect x="48" y="44" width="36" height="36" rx="10" fill="#E2E4EE" stroke="#D0D4DE" stroke-width=".5"/>
+              <circle cx="57" cy="53" r="7" fill="#C4CADC"/><circle cx="70" cy="53" r="7" fill="#BCC2D6"/><circle cx="57" cy="67" r="7" fill="#B8C0D2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Mobile · Cases</div>
+          <div class="prod-name">ArmourShell Clear MagSafe Case</div>
+          <div class="prod-desc">Military drop protection. Anti-yellow coating. Built-in MagSafe ring.</div>
+          <div class="prod-variants">
+            <div class="var-dot active" style="background:rgba(255,255,255,.7);border-color:#aaa" title="Clear"></div>
+            <div class="var-dot" style="background:#222" title="Frosted Black"></div>
+          </div>
+          <div class="prod-stars"><span class="sy">★★★★★</span><span class="sc">4.8 (147 reviews)</span></div>
+          <div class="prod-foot">
+            <div class="prod-prices"><span class="pp-main">₹899</span><span class="pp-was">₹1,499</span><span class="pp-save">40% off</span></div>
+            <button class="btn-atc" data-name="ArmourShell Case" data-price="₹899" aria-label="Add to cart">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P3 -->
+      <article class="prod-card reveal d2" data-cat="laptop">
+        <span class="prod-badge b-best">Top Rated</span>
+        <button class="prod-wishlist" aria-label="Wishlist">♡</button>
+        <div class="prod-img-wrap">
+          <div class="prod-img-inner">
+            <svg viewBox="0 0 170 140" fill="none">
+              <rect x="18" y="48" width="134" height="58" rx="14" fill="#E8EAF2" stroke="#D2D6E2" stroke-width="1"/>
+              <rect x="25" y="55" width="120" height="44" rx="9" fill="#EEF0F8"/>
+              <rect x="8" y="62" width="15" height="16" rx="5" fill="#C4CADC" stroke="#B8BECC" stroke-width=".5"/>
+              <rect x="8" y="82" width="15" height="16" rx="5" fill="#C4CADC"/>
+              <rect x="147" y="57" width="15" height="10" rx="2.5" fill="#B8C2D4"/>
+              <rect x="147" y="71" width="15" height="10" rx="2.5" fill="#B8C2D4"/>
+              <rect x="147" y="85" width="15" height="10" rx="2.5" fill="#B8C2D4"/>
+              <rect x="147" y="99" width="15" height="10" rx="2.5" fill="#B8C2D4"/>
+              <rect x="45" y="63" width="50" height="7" rx="3" fill="#D8DCE8"/>
+              <circle cx="72" cy="84" r="4.5" fill="rgba(0,210,90,.85)"/>
+              <circle cx="72" cy="84" r="8" fill="rgba(0,210,90,.18)"/>
+              <circle cx="88" cy="84" r="4.5" fill="rgba(0,170,255,.85)"/>
+              <circle cx="88" cy="84" r="8" fill="rgba(0,170,255,.18)"/>
+              <circle cx="104" cy="84" r="4.5" fill="rgba(0,170,255,.6)"/>
+              <text x="104" y="81" fill="rgba(80,100,160,.45)" font-size="7" font-family="sans-serif" font-weight="700" letter-spacing="1.5">NEXUS</text>
+              <rect x="42" y="100" width="28" height="9" rx="1.5" fill="#C4CAD8" stroke="#B8BECC" stroke-width=".5"/>
+              <rect x="78" y="100" width="22" height="9" rx="1.5" fill="#C4CAD8"/>
+              <rect x="32" y="20" width="8" height="30" rx="3" fill="#D0D4DC"/>
+              <rect x="28" y="18" width="16" height="6" rx="2" fill="#C4C8D4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Laptop · Connectivity</div>
+          <div class="prod-name">FlowHub 7-in-1 USB-C Dock</div>
+          <div class="prod-desc">4K HDMI, 100W PD, 3×USB-A, SD card. One cable, full workstation.</div>
+          <div class="prod-variants">
+            <div class="var-dot active" style="background:#9AA0B0" title="Space Grey"></div>
+            <div class="var-dot" style="background:#1A1A22" title="Obsidian"></div>
+          </div>
+          <div class="prod-stars"><span class="sy">★★★★★</span><span class="sc">4.9 (302 reviews)</span></div>
+          <div class="prod-foot">
+            <div class="prod-prices"><span class="pp-main">₹2,499</span><span class="pp-was">₹3,999</span><span class="pp-save">37% off</span></div>
+            <button class="btn-atc" data-name="FlowHub 7-in-1 Dock" data-price="₹2,499" aria-label="Add to cart">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P4 -->
+      <article class="prod-card reveal d3" data-cat="laptop">
+        <span class="prod-badge b-sale">Sale</span>
+        <button class="prod-wishlist" aria-label="Wishlist">♡</button>
+        <div class="prod-img-wrap">
+          <div class="prod-img-inner">
+            <svg viewBox="0 0 160 170" fill="none">
+              <ellipse cx="80" cy="150" rx="50" ry="10" fill="#D4D8E4" stroke="#C4C8D4" stroke-width=".5"/>
+              <rect x="74" y="64" width="12" height="88" rx="6" fill="#CDD2DE" stroke="#BEC4D0" stroke-width=".5"/>
+              <circle cx="80" cy="82" r="15" fill="#DDE2EC" stroke="#CDD4E0" stroke-width="1"/>
+              <circle cx="80" cy="82" r="9" fill="#CACFDE"/>
+              <circle cx="80" cy="82" r="3.5" fill="#A8B0CC"/>
+              <rect x="24" y="28" width="112" height="32" rx="10" fill="#D8DCE8" stroke="#C8CCE0" stroke-width=".5"/>
+              <rect x="29" y="32" width="102" height="24" rx="7" fill="#E0E4EE"/>
+              <rect x="32" y="56" width="20" height="5" rx="2" fill="#B8BECE"/>
+              <rect x="108" y="56" width="20" height="5" rx="2" fill="#B8BECE"/>
+              <rect x="66" y="90" width="3" height="5" rx="1.5" fill="rgba(0,113,227,.35)"/>
+              <rect x="66" y="99" width="3" height="5" rx="1.5" fill="rgba(0,113,227,.28)"/>
+              <rect x="66" y="108" width="3" height="5" rx="1.5" fill="rgba(0,113,227,.2)"/>
+              <rect x="66" y="117" width="3" height="5" rx="1.5" fill="rgba(0,113,227,.14)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Laptop · Ergonomics</div>
+          <div class="prod-name">ArcStand Adjustable Laptop Riser</div>
+          <div class="prod-desc">6 height levels. Aluminium build. Folds flat in 3 seconds. Better posture instantly.</div>
+          <div class="prod-variants">
+            <div class="var-dot active" style="background:#C0C4CC" title="Silver Aluminium"></div>
+            <div class="var-dot" style="background:#1A1A22" title="Matte Black"></div>
+          </div>
+          <div class="prod-stars"><span class="sy">★★★★☆</span><span class="sc">4.7 (189 reviews)</span></div>
+          <div class="prod-foot">
+            <div class="prod-prices"><span class="pp-main">₹1,799</span><span class="pp-was">₹2,799</span><span class="pp-save">36% off</span></div>
+            <button class="btn-atc" data-name="ArcStand Laptop Riser" data-price="₹1,799" aria-label="Add to cart">+</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- P5 -->
+      <article class="prod-card reveal d4" data-cat="mobile laptop charging">
+        <span class="prod-badge b-hot">🔥 Hot</span>
+        <button class="prod-wishlist" aria-label="Wishlist">♡</button>
+        <div class="prod-img-wrap" style="background:#f0f0f4">
+          <div class="prod-img-inner">
+            <svg viewBox="0 0 150 170" fill="none">
+              <rect x="32" y="30" width="86" height="92" rx="18" fill="#1A1A24" stroke="#2E2E3C" stroke-width="1"/>
+              <rect x="38" y="36" width="74" height="80" rx="14" fill="#222230"/>
+              <rect x="50" y="68" width="50" height="24" rx="6" fill="rgba(0,113,227,.2)" stroke="rgba(0,113,227,.35)" stroke-width=".6"/>
+              <text x="57" y="84" fill="rgba(110,175,255,.95)" font-size="13" font-family="sans-serif" font-weight="800">140W</text>
+              <text x="57" y="57" fill="rgba(255,255,255,.15)" font-size="7" font-family="sans-serif" font-weight="600" letter-spacing="2">GaN III</text>
+              <rect x="42" y="118" width="22" height="12" rx="5" fill="#101018" stroke="#22222E" stroke-width=".5"/>
+              <rect x="45" y="121" width="16" height="7" rx="3" fill="#0A0A14"/>
+              <rect x="72" y="118" width="22" height="12" rx="5" fill="#101018" stroke="#22222E" stroke-width=".5"/>
+              <rect x="75" y="121" width="16" height="7" rx="3" fill="#0A0A14"/>
+              <rect x="50" y="133" width="50" height="11" rx="4" fill="#101018" stroke="#22222E" stroke-width=".5"/>
+              <rect x="54" y="136" width="42" height="6" rx="2" fill="#0A0A14"/>
+              <rect x="68" y="22" width="14" height="14" rx="3" fill="#2A2A38"/>
+              <rect x="83" y="22" width="14" height="14" rx="3" fill="#2A2A38"/>
+              <circle cx="75" cy="44" r="4" fill="rgba(0,210,120,.85)"/>
+              <circle cx="75" cy="44" r="7" fill="rgba(0,210,120,.18)"/>
+            </svg>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">Charging · Universal</div>
+          <div class="prod-name">CordZero 140W GaN Ultra Charger</div>
+          <div class="prod-desc">3 ports, 140W total. 60% smaller than your laptop brick. Charges everything at once.</div>
+          <div class="prod-variants">
+            <div class="var-dot active" style="background:#1A1A22" title="Obsidian Black"></div>
+          </div>
+          <div class="prod-stars"><span class="sy">★★★★★</span><span class="sc">5.0 (94 reviews)</span></div>
+          <div class="prod-foot">
+            <div class="prod-prices"><span class="pp-main">₹1,999</span><span class="pp-was">₹3,299</span><span class="pp-save">39% off</span></div>
+            <button class="btn-atc" data-name="CordZero 140W GaN" data-price="₹1,999" aria-label="Add to cart">+</button>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- end prod-grid -->
+  </div>
+</section>
+
+<!-- ══ PRODUCT HIGHLIGHT ══ -->
+<section id="highlight" class="sec" aria-label="Product spotlight">
+  <div class="sec-in">
+    <div class="hl-grid">
+      <div class="hl-vis reveal">
+        <div class="hl-vis-inner">
+          <svg viewBox="0 0 280 340" fill="none">
+            <!-- Hub detailed -->
+            <rect x="28" y="120" width="224" height="96" rx="20" fill="#DDE2F0" stroke="#C8CEDC" stroke-width="1.5"/>
+            <rect x="36" y="128" width="208" height="80" rx="14" fill="#E8ECF8"/>
+            <rect x="8" y="138" width="24" height="18" rx="6" fill="#BECAE0" stroke="#AEC0D4" stroke-width=".5"/>
+            <rect x="8" y="160" width="24" height="18" rx="6" fill="#BECAE0"/>
+            <rect x="248" y="130" width="24" height="12" rx="3" fill="#B0C0D8"/>
+            <rect x="248" y="146" width="24" height="12" rx="3" fill="#B0C0D8"/>
+            <rect x="248" y="162" width="24" height="12" rx="3" fill="#B0C0D8"/>
+            <rect x="248" y="178" width="24" height="12" rx="3" fill="#B0C0D8"/>
+            <rect x="78" y="204" width="44" height="12" rx="2" fill="#BECADE" stroke="#AEC0D0" stroke-width=".5"/>
+            <rect x="132" y="204" width="36" height="12" rx="2" fill="#BEC8DC"/>
+            <circle cx="114" cy="160" r="6" fill="rgba(0,210,90,.9)"/>
+            <circle cx="114" cy="160" r="10" fill="rgba(0,210,90,.18)"/>
+            <circle cx="132" cy="160" r="6" fill="rgba(0,170,255,.9)"/>
+            <circle cx="132" cy="160" r="10" fill="rgba(0,170,255,.18)"/>
+            <circle cx="150" cy="160" r="6" fill="rgba(0,170,255,.65)"/>
+            <text x="155" y="164" fill="rgba(80,100,160,.4)" font-size="10" font-family="sans-serif" font-weight="700" letter-spacing="2">NEXUS</text>
+            <!-- Cable up to laptop -->
+            <path d="M36 120 L36 82 Q36 62 56 62 L180 62" stroke="#CDD2E0" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <!-- Laptop -->
+            <rect x="60" y="20" width="180" height="48" rx="7" fill="#D8DCE8" stroke="#C8CCD8" stroke-width="1"/>
+            <rect x="67" y="27" width="166" height="34" rx="5" fill="#E4E8F4"/>
+            <rect x="38" y="68" width="204" height="8" rx="4" fill="#D0D4DC"/>
+            <!-- External monitor -->
+            <rect x="170" y="228" width="90" height="68" rx="7" fill="#D4D8E8" stroke="#C4C8D8" stroke-width="1"/>
+            <rect x="175" y="233" width="80" height="54" rx="5" fill="#E0E4F2"/>
+            <rect x="198" y="296" width="30" height="12" rx="3" fill="#C8CCD8"/>
+            <rect x="192" y="306" width="42" height="5" rx="2.5" fill="#C0C4D0"/>
+            <!-- HDMI cable -->
+            <path d="M248 174 L266 174 Q276 174 276 184 L276 240" stroke="#B8BED0" stroke-width="4" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="hl-pip">
+          <div class="hl-pip-ico">4K</div>
+          <div><div class="hl-pip-t">4K@60Hz HDMI</div><div class="hl-pip-s">Crystal clear output</div></div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <span class="sec-label">Product Spotlight</span>
+        <h2 class="sec-h">Work Smarter.<br>Go Further.</h2>
+        <p class="sec-sub">The NEXUS FlowHub turns any USB-C laptop into a complete workstation in one click. No drivers. No setup. Just plug and produce.</p>
+        <div class="hl-feats">
+          <div class="hl-feat">
+            <div class="hl-feat-ico">🖥️</div>
+            <div><div class="hl-feat-t">4K Display Support</div><div class="hl-feat-d">One HDMI output for a proper external monitor. Runs at 4K@60Hz without breaking a sweat.</div></div>
+          </div>
+          <div class="hl-feat">
+            <div class="hl-feat-ico">⚡</div>
+            <div><div class="hl-feat-t">100W Power Delivery</div><div class="hl-feat-d">Charges your MacBook Pro or Windows laptop at full speed while running all ports simultaneously.</div></div>
+          </div>
+          <div class="hl-feat">
+            <div class="hl-feat-ico">📦</div>
+            <div><div class="hl-feat-t">Pocket-Sized Build</div><div class="hl-feat-d">Thinner than a deck of cards. 112g. Fits every laptop bag — a full desk setup that travels with you.</div></div>
+          </div>
+        </div>
+        <div class="hl-actions">
+          <a href="#products" class="btn btn-dark">Add to Cart — ₹2,499</a>
+          <a class="hl-more" href="#reviews">See 302 Reviews →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ USP ══ -->
+<section id="usp" aria-label="Why choose NEXUS TECH">
+  <div class="sec-in">
+    <div class="sec-head ctr reveal">
+      <span class="sec-label">Why NEXUS TECH</span>
+      <h2 class="sec-h">The Standard We Hold<br>Ourselves To</h2>
+      <p class="sec-sub" style="color:rgba(255,255,255,.38);text-align:center">Three promises. No exceptions. Every product, every order, every time.</p>
+    </div>
+    <div class="usp-grid">
+      <div class="usp-card reveal">
+        <span class="usp-ico">🔬</span>
+        <div class="usp-t">Obsessively Tested</div>
+        <div class="usp-d">Every product passes 200+ quality checks before earning the NEXUS label. We break 50 units so yours never breaks on you.</div>
+        <div class="usp-tag">200+ QC Tests</div>
+      </div>
+      <div class="usp-card reveal d1">
+        <span class="usp-ico">💰</span>
+        <div class="usp-t">Priced Fairly</div>
+        <div class="usp-d">Premium doesn't mean overpriced. We cut the middleman, not the quality. You pay for the product — not the marketing.</div>
+        <div class="usp-tag">Direct-to-Consumer</div>
+      </div>
+      <div class="usp-card reveal d2">
+        <span class="usp-ico">🛡️</span>
+        <div class="usp-t">Built to Last</div>
+        <div class="usp-d">2-Year warranty on everything. No registration. No fine print. If it fails, we fix or replace it. Period.</div>
+        <div class="usp-tag">2-Year Warranty</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUNDLES ══ -->
+<section id="bundles" class="sec" aria-label="Product bundles">
+  <div class="sec-in">
+    <div class="sec-head reveal">
+      <span class="sec-label">Save More</span>
+      <h2 class="sec-h">Curated Bundles</h2>
+      <p class="sec-sub">Buy together and save 15%. Perfect setups for every type of user.</p>
+    </div>
+    <div class="bundle-grid">
+      <div class="bundle-card reveal">
+        <div class="bundle-tag">Mobile Starter Pack</div>
+        <div class="bundle-name">The Complete Phone Setup</div>
+        <p style="font-size:13px;color:var(--ash);line-height:1.6;margin-bottom:4px">Everything you need to protect, charge, and enhance your iPhone — curated for daily carry.</p>
+        <div class="bundle-items">
+          <div class="bundle-item">⚡ MagSnap Charger</div>
+          <div class="bundle-plus">+</div>
+          <div class="bundle-item">📱 ArmourShell Case</div>
+        </div>
+        <div class="bundle-foot">
+          <div class="bundle-save">Save ₹328 (15%)</div>
+          <div class="bundle-price"><span class="bp-main">₹1,868</span><span class="bp-was">₹2,198</span></div>
+        </div>
+        <button class="btn btn-dark btn-sm" style="margin-top:18px;width:100%;justify-content:center" onclick="showToast('Mobile Starter Pack added!')">Add Bundle to Cart</button>
+      </div>
+      <div class="bundle-card reveal d1">
+        <div class="bundle-tag">Desk Setup Bundle</div>
+        <div class="bundle-name">The Power User Workstation</div>
+        <p style="font-size:13px;color:var(--ash);line-height:1.6;margin-bottom:4px">Turn your laptop into a full workstation. Hub + stand for the perfect ergonomic desk setup.</p>
+        <div class="bundle-items">
+          <div class="bundle-item">🔌 FlowHub 7-in-1</div>
+          <div class="bundle-plus">+</div>
+          <div class="bundle-item">🖥️ ArcStand Riser</div>
+        </div>
+        <div class="bundle-foot">
+          <div class="bundle-save">Save ₹645 (15%)</div>
+          <div class="bundle-price"><span class="bp-main">₹3,653</span><span class="bp-was">₹4,298</span></div>
+        </div>
+        <button class="btn btn-dark btn-sm" style="margin-top:18px;width:100%;justify-content:center" onclick="showToast('Desk Setup Bundle added!')">Add Bundle to Cart</button>
+      </div>
+      <div class="bundle-card reveal d2">
+        <div class="bundle-tag">Ultimate Travel Kit</div>
+        <div class="bundle-name">One Bag. Everything Powered.</div>
+        <p style="font-size:13px;color:var(--ash);line-height:1.6;margin-bottom:4px">The only charging setup you need for flights, cafes, and client meetings. Tiny. Mighty.</p>
+        <div class="bundle-items">
+          <div class="bundle-item">🔋 CordZero GaN</div>
+          <div class="bundle-plus">+</div>
+          <div class="bundle-item">⚡ MagSnap Pad</div>
+          <div class="bundle-plus">+</div>
+          <div class="bundle-item">📱 ArmourShell</div>
+        </div>
+        <div class="bundle-foot">
+          <div class="bundle-save">Save ₹644 (15%)</div>
+          <div class="bundle-price"><span class="bp-main">₹3,653</span><span class="bp-was">₹4,297</span></div>
+        </div>
+        <button class="btn btn-dark btn-sm" style="margin-top:18px;width:100%;justify-content:center" onclick="showToast('Travel Kit added!')">Add Bundle to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══ -->
+<section id="reviews" class="sec" aria-label="Customer reviews">
+  <div class="sec-in">
+    <div class="sec-head ctr reveal">
+      <span class="sec-label">Reviews</span>
+      <h2 class="sec-h">What Our Customers Say</h2>
+      <p class="sec-sub">12,000+ customers across India. 4.9 average rating. Powered by Judge.me.</p>
+    </div>
+    <!-- Summary -->
+    <div class="rev-summary reveal">
+      <div class="rev-big">
+        <div class="rev-big-n">4.9</div>
+        <div class="rev-big-s">★★★★★</div>
+        <div class="rev-big-l">856 total reviews</div>
+      </div>
+      <div class="rev-bars">
+        <div class="rev-bar-row"><span class="rev-bar-label">5</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:87%"></div></div><span class="rev-bar-pct">87%</span></div>
+        <div class="rev-bar-row"><span class="rev-bar-label">4</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:9%;background:#DDD"></div></div><span class="rev-bar-pct">9%</span></div>
+        <div class="rev-bar-row"><span class="rev-bar-label">3</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:3%;background:#DDD"></div></div><span class="rev-bar-pct">3%</span></div>
+        <div class="rev-bar-row"><span class="rev-bar-label">2</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:1%;background:#DDD"></div></div><span class="rev-bar-pct">1%</span></div>
+        <div class="rev-bar-row"><span class="rev-bar-label">1</span><div class="rev-bar-track"><div class="rev-bar-fill" style="width:0%;background:#DDD"></div></div><span class="rev-bar-pct">0%</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+        <div style="font-size:13px;color:var(--ash)">✓ Verified purchases only</div>
+        <div style="font-size:13px;color:var(--ash)">✓ Auto-collected by Judge.me</div>
+        <div style="font-size:13px;color:var(--ash)">✓ Review request sent after delivery</div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card reveal">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">"The FlowHub is genuinely the best desk purchase I've made. One cable, four ports running simultaneously — my MacBook Pro handles it without breaking a sweat. Build quality is insane for this price."</div>
+        <div class="rev-author">
+          <div class="rev-av" style="background:#EBF3FF;color:#0071E3">AR</div>
+          <div><div class="rev-name">Arjun R.</div><div class="rev-info">Software Engineer · Bangalore</div></div>
+        </div>
+        <div class="rev-prod">📦 FlowHub 7-in-1 Dock · Verified Purchase</div>
+      </div>
+      <div class="rev-card reveal d1">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">"I was skeptical about buying a charging pad online but the MagSnap is perfect. It snaps onto my iPhone immediately and the 3-in-1 design means I threw away three separate chargers. My desk looks so clean now."</div>
+        <div class="rev-author">
+          <div class="rev-av" style="background:#FFF3CD;color:#8A5E00">PS</div>
+          <div><div class="rev-name">Priya S.</div><div class="rev-info">UX Designer · Mumbai</div></div>
+        </div>
+        <div class="rev-prod">📦 MagSnap Charging Pad · Verified Purchase</div>
+      </div>
+      <div class="rev-card reveal d2">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">"The CordZero GaN charger is ridiculous in the best way. 140W from something the size of a matchbox. I carry this everywhere now instead of my laptop brick. Next-day delivery, premium packaging. Will order again."</div>
+        <div class="rev-author">
+          <div class="rev-av" style="background:#E4F5EC;color:#1A7A4A">KM</div>
+          <div><div class="rev-name">Karan M.</div><div class="rev-info">CS Student · Delhi</div></div>
+        </div>
+        <div class="rev-prod">📦 CordZero 140W GaN · Verified Purchase</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT / BRAND STORY ══ -->
+<section id="about" class="sec" aria-label="About NEXUS TECH">
+  <div class="sec-in">
+    <div class="about-grid">
+      <div class="about-vis reveal">
+        <div class="about-main-card">
+          <svg viewBox="0 0 280 300" fill="none" style="width:75%;position:relative;z-index:1">
+            <text x="40" y="90" fill="rgba(255,255,255,.08)" font-family="'Syne',sans-serif" font-size="64" font-weight="800">NEXUS</text>
+            <text x="52" y="160" fill="rgba(255,255,255,.06)" font-family="'Syne',sans-serif" font-size="64" font-weight="800">TECH</text>
+            <circle cx="140" cy="150" r="90" fill="none" stroke="rgba(0,113,227,.15)" stroke-width="1" stroke-dasharray="6 6"/>
+            <circle cx="140" cy="150" r="64" fill="none" stroke="rgba(0,113,227,.1)" stroke-width="1"/>
+            <circle cx="140" cy="150" r="38" fill="rgba(0,113,227,.12)" stroke="rgba(0,113,227,.25)" stroke-width="1"/>
+            <text x="118" y="158" fill="rgba(255,255,255,.9)" font-size="36">⚡</text>
+            <!-- Orbit dots -->
+            <circle cx="228" cy="96" r="5" fill="rgba(0,113,227,.7)"/>
+            <circle cx="228" cy="96" r="9" fill="rgba(0,113,227,.2)"/>
+            <circle cx="50" cy="204" r="4" fill="rgba(255,180,0,.7)"/>
+            <circle cx="50" cy="204" r="8" fill="rgba(255,180,0,.2)"/>
+            <circle cx="196" cy="230" r="3.5" fill="rgba(0,210,100,.7)"/>
+            <circle cx="196" cy="230" r="7" fill="rgba(0,210,100,.2)"/>
+          </svg>
+        </div>
+        <div class="about-float-card">
+          <div class="afc-title">Founded on 3 Principles</div>
+          <div class="afc-stat"><div class="afc-dot"></div><div class="afc-text">Quality without compromise</div></div>
+          <div class="afc-stat"><div class="afc-dot" style="background:#FFB800"></div><div class="afc-text">Fair, transparent pricing</div></div>
+          <div class="afc-stat"><div class="afc-dot" style="background:#1A7A4A"></div><div class="afc-text">Honest customer relationships</div></div>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <span class="sec-label">Our Story</span>
+        <h2 class="sec-h">Built for the Generation<br>That Lives Online</h2>
+        <p class="sec-sub">NEXUS TECH was founded for the generation that doesn't separate life from technology — students, gamers, remote workers, creators. We obsess over the details so you don't have to.</p>
+        <div class="about-steps">
+          <div class="ab-step">
+            <div class="ab-step-num">01</div>
+            <div><div class="ab-step-t">Curated, Not Compromised</div><div class="ab-step-d">Every product is hand-picked, tested in-house, and held to strict quality standards before it reaches you.</div></div>
+          </div>
+          <div class="ab-step">
+            <div class="ab-step-num">02</div>
+            <div><div class="ab-step-t">Direct to Your Door</div><div class="ab-step-d">No retailers, no markups. We sell direct so you get premium quality at prices that make sense.</div></div>
+          </div>
+          <div class="ab-step">
+            <div class="ab-step-num">03</div>
+            <div><div class="ab-step-t">Built to Last, Backed by Us</div><div class="ab-step-d">Every order comes with a 2-year warranty and 45-day returns. No forms, no hassle.</div></div>
+          </div>
+        </div>
+        <a href="#newsletter" class="btn btn-dark">Join the NEXUS Community</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ NEWSLETTER ══ -->
+<section id="newsletter" aria-label="Newsletter signup">
+  <div class="nl-inner">
+    <h2 class="nl-h reveal">Stay in the Loop.</h2>
+    <p class="nl-sub reveal d1">New drops, exclusive deals and early access to limited releases — straight to your inbox. No noise, only signal.</p>
+    <div class="nl-form reveal d2">
+      <input class="nl-input" id="nl-email" type="email" placeholder="your@email.com" autocomplete="email"/>
+      <button class="btn-nl" id="nl-btn" onclick="submitNewsletter()">Subscribe</button>
+    </div>
+    <div class="nl-note">🔒 No spam. Unsubscribe anytime. Join 12,000+ subscribers.</div>
+    <div class="nl-perks reveal d3">
+      <div class="nl-perk">✓ Early product access</div>
+      <div class="nl-perk">✓ Subscriber-only deals</div>
+      <div class="nl-perk">✓ ₹150 welcome discount</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══ -->
+<section id="faq" class="sec" aria-label="Frequently asked questions">
+  <div class="sec-in">
+    <div class="sec-head ctr reveal">
+      <span class="sec-label">Help</span>
+      <h2 class="sec-h">Frequently Asked Questions</h2>
+      <p class="sec-sub">Everything you need to know. Can't find your answer? <a href="#newsletter" style="color:var(--accent)">Contact us →</a></p>
+    </div>
+    <div class="faq-grid" id="faq-list">
+      <div class="faq-item reveal"><div class="faq-q" onclick="toggleFaq(this)"><span>How long does shipping take?</span><span class="faq-arrow">▾</span></div><div class="faq-a">All orders are dispatched within 24 hours (business days). Standard delivery takes 3–5 business days across India. Express delivery (1–2 days) is available at checkout for select pin codes.</div></div>
+      <div class="faq-item reveal d1"><div class="faq-q" onclick="toggleFaq(this)"><span>What is your return policy?</span><span class="faq-arrow">▾</span></div><div class="faq-a">We offer a 45-day hassle-free return policy. If you're not satisfied, contact us with your order number and we'll arrange a free pickup. Refunds are processed within 5–7 business days.</div></div>
+      <div class="faq-item reveal d2"><div class="faq-q" onclick="toggleFaq(this)"><span>Is the MagSnap compatible with Android?</span><span class="faq-arrow">▾</span></div><div class="faq-a">Yes! The MagSnap supports Qi wireless charging for all Android devices. The MagSafe snap alignment is iPhone-specific, but any Qi-enabled device will charge on the pad.</div></div>
+      <div class="faq-item reveal d3"><div class="faq-q" onclick="toggleFaq(this)"><span>How do discount codes work?</span><span class="faq-arrow">▾</span></div><div class="faq-a">Apply your discount code at checkout in the "Gift card or discount code" field. Codes like NEXUS10 (10% off) or FREESHIP (free shipping) are applied instantly. One code per order.</div></div>
+      <div class="faq-item reveal d1"><div class="faq-q" onclick="toggleFaq(this)"><span>Do products come with a warranty?</span><span class="faq-arrow">▾</span></div><div class="faq-a">All NEXUS TECH products come with a 2-year manufacturer warranty. No registration required. If your product develops a fault, simply contact our support team with your order details.</div></div>
+      <div class="faq-item reveal d2"><div class="faq-q" onclick="toggleFaq(this)"><span>How do I track my order?</span><span class="faq-arrow">▾</span></div><div class="faq-a">After dispatch, you'll receive an SMS and email with a tracking link. You can also track your order at any time by visiting the "Track Order" page and entering your order number.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="footer" role="contentinfo">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo">NEXUS <span>TECH</span></div>
+        <div class="foot-tagline">Built for the generation that doesn't separate life from technology. Minimal. Modern. Made to last.</div>
+        <div class="foot-socials">
+          <a href="#" class="foot-soc" aria-label="Instagram">📸</a>
+          <a href="#" class="foot-soc" aria-label="YouTube">▶️</a>
+          <a href="#" class="foot-soc" aria-label="Twitter/X">🐦</a>
+          <a href="#" class="foot-soc" aria-label="LinkedIn">💼</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">Shop</div>
+        <div class="foot-links">
+          <a href="#products" class="foot-link">All Products</a>
+          <a href="#collections" class="foot-link">Mobile Accessories</a>
+          <a href="#collections" class="foot-link">Laptop Accessories</a>
+          <a href="#bundles" class="foot-link">Bundles</a>
+          <a href="#products" class="foot-link">New Arrivals</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">Support</div>
+        <div class="foot-links">
+          <a href="#newsletter" class="foot-link">Contact Us</a>
+          <a href="#faq" class="foot-link">Track Order</a>
+          <a href="#faq" class="foot-link">FAQ</a>
+          <a href="#faq" class="foot-link">Returns & Refunds</a>
+          <a href="#faq" class="foot-link">Shipping Policy</a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">Company</div>
+        <div class="foot-links">
+          <a href="#about" class="foot-link">About Us</a>
+          <a href="#" class="foot-link">Privacy Policy</a>
+          <a href="#" class="foot-link">Terms of Service</a>
+          <a href="#" class="foot-link">Press</a>
+          <a href="#" class="foot-link">Careers</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">© 2025 NEXUS TECH. All rights reserved. Made in India 🇮🇳 &nbsp;·&nbsp; Shopify Partner Development Store</div>
+      <div class="foot-pay">
+        <span class="pay-tag">Visa</span><span class="pay-tag">Mastercard</span><span class="pay-tag">UPI</span>
+        <span class="pay-tag">RazorPay</span><span class="pay-tag">PayPal</span><span class="pay-tag">EMI</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ STICKY ATC ══ -->
+<div id="satc" role="region" aria-label="Sticky add to cart">
+  <div class="satc-in">
+    <div class="satc-prod">
+      <div class="satc-thumb">⚡</div>
+      <div>
+        <div class="satc-name">MagSnap 3-in-1 Wireless Charging Pad</div>
+        <div class="satc-stock">✓ In stock · Ships within 24 hours</div>
+      </div>
+    </div>
+    <div class="satc-right">
+      <div class="satc-prices"><span class="satc-was">₹1,999</span><span class="satc-price">₹1,299</span></div>
+      <button class="btn btn-solid btn-sm" onclick="showToast('MagSnap added to cart!')">Add to Cart</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Scroll reveal ──
+const revealEls = document.querySelectorAll('.reveal');
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.1,rootMargin:'0px 0px -36px 0px'});
+revealEls.forEach(el=>ro.observe(el));
+
+// ── Header scroll state ──
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled',scrollY>20);
+  // Sticky ATC
+  const prodEl=document.getElementById('products');
+  if(prodEl){
+    const r=prodEl.getBoundingClientRect();
+    document.getElementById('satc').classList.toggle('show',r.top<-180);
+  }
+},{ passive:true });
+
+// ── Mobile menu ──
+function toggleMob(){
+  const m=document.getElementById('mob-menu'),h=document.getElementById('hamburger');
+  m.classList.toggle('open'); h.classList.toggle('open');
+}
+
+// ── Add to cart ──
+let cartCount=0;
+document.querySelectorAll('.btn-atc').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    cartCount++;
+    document.getElementById('cart-count').textContent=cartCount;
+    const prev=this.textContent;
+    this.textContent='✓'; this.style.background='var(--green)';
+    const name=this.dataset.name||'Product';
+    showToast(name+' added to cart!');
+    setTimeout(()=>{this.textContent=prev;this.style.background='';},1600);
+  });
+});
+
+// ── Wishlist toggle ──
+document.querySelectorAll('.prod-wishlist').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    this.textContent=this.textContent==='♡'?'♥':'♡';
+    this.style.color=this.textContent==='♥'?'#e03030':'';
+  });
+});
+
+// ── Product filter ──
+function filterProds(btn, cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.prod-card').forEach(card=>{
+    const cats=card.dataset.cat||'';
+    card.style.display=(cat==='all'||cats.includes(cat))?'':'none';
+  });
+}
+
+// ── Toast ──
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.querySelector('span')?t.innerHTML='✓ '+msg:t.textContent='✓ '+msg;
+  t.innerHTML='<span>✓</span> '+msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── FAQ accordion ──
+function toggleFaq(qEl){
+  const item=qEl.closest('.faq-item');
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// ── Popup ──
+let popShown=false;
+setTimeout(()=>{
+  if(!popShown&&!sessionStorage.getItem('nxPopDone')){
+    document.getElementById('popup-ov').classList.add('show');
+    popShown=true;
+  }
+},5500);
+function closePopup(){
+  document.getElementById('popup-ov').classList.remove('show');
+  sessionStorage.setItem('nxPopDone','1');
+}
+document.getElementById('popup-ov').addEventListener('click',e=>{
+  if(e.target===document.getElementById('popup-ov'))closePopup();
+});
+function submitPopup(){
+  const v=document.getElementById('popup-email').value;
+  if(v.includes('@')){closePopup();showToast('₹150 discount code sent to your email!');}
+  else document.getElementById('popup-email').focus();
+}
+
+// ── Newsletter ──
+function submitNewsletter(){
+  const v=document.getElementById('nl-email').value,btn=document.getElementById('nl-btn');
+  if(v.includes('@')){
+    btn.textContent='✓ Subscribed!';btn.style.color='var(--green)';
+    document.getElementById('nl-email').value='';
+    setTimeout(()=>{btn.textContent='Subscribe';btn.style.color='';},3200);
+  }else document.getElementById('nl-email').focus();
+}
+
+// ── Variant dot selection ──
+document.querySelectorAll('.prod-variants').forEach(wrap=>{
+  wrap.querySelectorAll('.var-dot').forEach(dot=>{
+    dot.addEventListener('click',function(){
+      wrap.querySelectorAll('.var-dot').forEach(d=>d.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>
